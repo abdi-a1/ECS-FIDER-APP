@@ -1,2 +1,10 @@
 .env
 .DS_Store
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+.terraform.tfstate.lock.info
+
+# Course material (not part of this repo)
+v-acc/
