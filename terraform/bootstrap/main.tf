@@ -1,4 +1,3 @@
-# Your AWS account ID, used to make the bucket name globally unique
 data "aws_caller_identity" "current" {}
 
 resource "aws_s3_bucket" "state" {
