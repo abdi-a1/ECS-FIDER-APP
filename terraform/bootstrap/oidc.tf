@@ -47,3 +47,48 @@ resource "aws_iam_role" "github_actions" {
     Purpose = "GitHub Actions CI/CD for ECS"
   }
 }
+
+# Permission policy for GitHub Actions role.
+
+resource "aws_iam_role_policy_attachment" "power_user" {
+  role       = aws_iam_role.github_actions.name
+  policy_arn = "arn:aws:iam::aws:policy/PowerUserAccess"
+}
+
+data "aws_iam_policy_document" "iam_scoped" {
+  statement {
+    sid     = "ManageProjectIAM"
+    effect  = "Allow"
+    actions = ["iam:*"]
+    resources = [
+      "arn:aws:iam::${data.aws_caller_identity.current.account_id}:role/fider-*",
+      "arn:aws:iam::${data.aws_caller_identity.current.account_id}:policy/fider-*",
+      "arn:aws:iam::${data.aws_caller_identity.current.account_id}:user/fider-*",
+    ]
+  }
+
+  statement {
+    sid       = "ReadIAM"
+    effect    = "Allow"
+    actions   = ["iam:Get*", "iam:List*"]
+    resources = ["*"]
+  }
+
+  statement {
+    sid       = "ServiceLinkedRoles"
+    effect    = "Allow"
+    actions   = ["iam:CreateServiceLinkedRole"]
+    resources = ["*"]
+  }
+}
+
+resource "aws_iam_policy" "iam_scoped" {
+  name        = "${var.role_name}-policy"
+  description = "Least privilege permissions for GitHub Actions CI/CD pipeline"
+  policy      = data.aws_iam_policy_document.iam_scoped.json
+}
+
+resource "aws_iam_role_policy_attachment" "iam_scoped" {
+  role       = aws_iam_role.github_actions.name
+  policy_arn = aws_iam_policy.iam_scoped.arn
+}
