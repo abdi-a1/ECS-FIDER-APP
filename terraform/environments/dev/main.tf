@@ -15,3 +15,7 @@ module "security" {
     environment = var.environment
     vpc_id = module.vpc.vpc_id
 }
+
+module "ecr" {
+  source = "../../modules/ecr"
+}
