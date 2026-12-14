@@ -1,4 +1,4 @@
-variable "vpc_cidr" {
+variable "cidr_block" {
   description = "CIDR block for the VPC"
   type        = string
   default     = "10.0.0.0/16"
@@ -10,7 +10,7 @@ variable "availability_zones" {
   default     = ["eu-west-2a", "eu-west-2b"]
 }
 
-variable "project_name" {
+variable "project" {
   description = "Name of the project"
   type        = string
   default     = "fider"
