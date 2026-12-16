@@ -33,6 +33,6 @@ module "rds" {
 
   project       = var.project
   environment   = var.environment
-  db_subnet_id = [module.vpc.db_subnet_id]
+  db_subnet_ids = module.vpc.db_subnet_ids
   rds_sg_id     = module.security.rds_sg_id
 }
