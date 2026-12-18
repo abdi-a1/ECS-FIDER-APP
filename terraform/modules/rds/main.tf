@@ -12,6 +12,11 @@ resource "random_password" "db" {
   special          = false
 }
 
+resource "random_password" "jwt" {
+  length  = 32
+  special = false
+}
+
 resource "aws_db_instance" "fider" {
     identifier           = "${var.project}-${var.environment}-db"
     engine               = "postgres"
@@ -43,3 +48,10 @@ resource "aws_ssm_parameter" "database_url" {
   type        = "SecureString"
   value       = "postgres://postgres:${random_password.db.result}@${aws_db_instance.fider.address}:5432/fider?sslmode=require"
 }
+
+resource "aws_ssm_parameter" "jwt_secret" {
+  name  = "/${var.project}/${var.environment}/JWT_SECRET"
+  type  = "SecureString"
+  value = random_password.jwt.result
+}
+
