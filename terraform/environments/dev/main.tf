@@ -48,6 +48,11 @@ module "ecs" {
   task_role_arn      = module.iam.task_role_arn
   database_url_arn   = module.rds.database_url_arn
   jwt_secret_arn     = module.rds.jwt_secret_arn
+  app_subnet_ids     = module.vpc.app_subnet_ids
+  ecs_security_group_id = module.security.ecs_sg_id
+  target_group_arn      = module.alb.target_group_arn
+
+  depends_on = [module.alb]
 
   base_url      = "https://fider.abdirahman.co.uk"
   email_noreply = var.email_noreply

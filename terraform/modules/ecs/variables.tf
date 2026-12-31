@@ -52,3 +52,18 @@ variable "smtp_host" {
     description = "The SMTP host for sending emails"
     type        = string
 }
+
+variable "app_subnet_ids" {
+  description = "Private app subnet IDs the ECS tasks run in"
+  type        = list(string)
+}
+
+variable "ecs_security_group_id" {
+  description = "Security group ID applied to the ECS tasks"
+  type        = string
+}
+
+variable "target_group_arn" {
+  description = "ARN of the ALB target group the service registers tasks into"
+  type        = string
+}
