@@ -55,19 +55,17 @@ module "ecs" {
 }
 
 
-# module "alb" {
-#   source = "../../modules/alb"
+module "alb" {
+  source = "../../modules/alb"
 
-#   project     = var.project
-#   environment = var.environment
-#   vpc_id      = module.vpc.vpc_id
+  project               = var.project
+  environment           = var.environment
+  vpc_id                = module.vpc.vpc_id
+  public_subnets_ids    = module.vpc.public_subnet_ids
+  alb_security_group_id = module.security.alb_sg_id
+  certificate_arn       = module.acm.certificate_arn
 
-#   public_subnets_ids = module.vpc.public_subnet_ids
-#   alb_security_group_id = module.security.alb_sg_id
-#   certificate_arn = module.acm.certificate_arn
-
-
-# }
+}
 
 module "acm" {
   source         = "../../modules/acm"
